@@ -1,0 +1,6 @@
+package de.robv.android.xposed;
+public class XSharedPreferences {
+    public XSharedPreferences(String packageName, String prefFileName) {}
+    public synchronized void reload() {}
+    public String getString(String key, String defValue) { return defValue; }
+}
