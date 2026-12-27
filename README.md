@@ -4,8 +4,6 @@ A lightweight **Vector / LSPosed** module for rooted Meta Quest 3 headsets that 
 
 ## Features
 - Hooks MetaCam's own `SimpleMediaSyncUtils` and `SimpleUploadMediaWorker` (uses Horizon OS's built-in WorkManager queue, Wi-Fi constraints, and deduplication)
-- Marks uploaded captures as synced inside Horizon OS's own Gallery cache
-- Built-in dark **Settings UI** (accessible from the App Library or Vector Manager) — no hardcoded URLs or API keys
 - Optional **Local LAN IP** override with real TLS + SNI verification for split-DNS / hairpin-NAT homelabs
 - Automatic **Album sorting** (finds or creates your target album, default: `Quest`)
 - **Test Connection** button to verify URL, API key, and album access
