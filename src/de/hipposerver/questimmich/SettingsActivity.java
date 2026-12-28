@@ -90,14 +90,25 @@ public class SettingsActivity extends Activity {
         saveBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                prefs.edit()
-                    .putString(ImmichClient.KEY_EXTERNAL_URL, extUrlInput.getText().toString().trim())
-                    .putString(ImmichClient.KEY_LAN_IP, lanIpInput.getText().toString().trim())
-                    .putString(ImmichClient.KEY_API_KEY, apiKeyInput.getText().toString().trim())
-                    .putString(ImmichClient.KEY_ALBUM_NAME, albumInput.getText().toString().trim())
-                    .commit();
-                statusText.setTextColor(Color.parseColor("#86EFAC"));
-                statusText.setText("Saved! Your next VR screenshot/video will use these settings.");
+                try {
+                    ImmichClient.Config cfg = new ImmichClient.Config(
+                        extUrlInput.getText().toString(),
+                        lanIpInput.getText().toString(),
+                        apiKeyInput.getText().toString(),
+                        albumInput.getText().toString()
+                    );
+                    prefs.edit()
+                        .putString(ImmichClient.KEY_EXTERNAL_URL, cfg.externalUrl)
+                        .putString(ImmichClient.KEY_LAN_IP, lanIpInput.getText().toString().trim())
+                        .putString(ImmichClient.KEY_API_KEY, cfg.apiKey)
+                        .putString(ImmichClient.KEY_ALBUM_NAME, cfg.albumName)
+                        .commit();
+                    statusText.setTextColor(Color.parseColor("#86EFAC"));
+                    statusText.setText("Saved! Your next VR screenshot/video will use these settings.");
+                } catch (Exception e) {
+                    statusText.setTextColor(Color.parseColor("#FCA5A5"));
+                    statusText.setText("Error: " + e.getMessage());
+                }
             }
         });
 

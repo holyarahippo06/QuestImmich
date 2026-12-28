@@ -46,8 +46,13 @@ public class ImmichClient {
 
         public Config(String externalUrl, String lanIp, String apiKey, String albumName) throws IOException {
             String ext = externalUrl == null ? "" : externalUrl.trim();
-            if (!ext.isEmpty() && !ext.startsWith("http://") && !ext.startsWith("https://")) {
-                ext = "https://" + ext;
+            if (!ext.isEmpty()) {
+                if (ext.startsWith("http://")) {
+                    throw new IllegalArgumentException("External URL must use https:// to protect your API key.");
+                }
+                if (!ext.startsWith("https://")) {
+                    ext = "https://" + ext;
+                }
             }
             while (ext.endsWith("/")) {
                 ext = ext.substring(0, ext.length() - 1);
