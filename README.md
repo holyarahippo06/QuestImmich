@@ -4,7 +4,10 @@ A lightweight **Vector / LSPosed** module for rooted Meta Quest 3 headsets that 
 
 ## Features
 - Hooks MetaCam's own `SimpleMediaSyncUtils` and `SimpleUploadMediaWorker` (uses Horizon OS's built-in WorkManager queue, Wi-Fi constraints, and deduplication)
-- Optional **Local LAN IP** override with real TLS + SNI verification for split-DNS / hairpin-NAT homelabs
+- **Fail-closed safety:** only enables sync flags if the `doWork` hook succeeds, and aborts cleanly via `setThrowable` if internal lookups break on future OS updates—never failing open to Meta's cloud
+- Marks uploaded captures as synced inside Horizon OS's own Gallery cache
+- Built-in dark **Settings UI** (accessible from the App Library or Vector Manager) — no hardcoded URLs or API keys
+- Enforces `https://` for External URLs to protect your API key, with an optional **Local LAN IP** override using real TLS + SNI verification for split-DNS / hairpin-NAT homelabs
 - Automatic **Album sorting** (finds or creates your target album, default: `Quest`)
 - **Test Connection** button to verify URL, API key, and album access
 
@@ -14,9 +17,9 @@ A lightweight **Vector / LSPosed** module for rooted Meta Quest 3 headsets that 
 - *Disclaimer:* This module hooks internal `com.oculus.metacam` classes (including obfuscated names such as `X.1p4` and `X.1G5`). Future Horizon OS updates that change MetaCam may require updating those references.
 
 ## Installation
-1. Download `QuestImmich-v2.0.apk` from **Releases** and install it:
+1. Download `QuestImmich-v2.1.apk` from **Releases** and install it:
    ```bash
-   adb install -r QuestImmich-v2.0.apk
+   adb install -r QuestImmich-v2.1.apk
    ```
 2. Open **Vector Manager → Modules → Quest Immich** and toggle it **ON**.
 3. On the scope screen, tap **`⋮` (top right) → Hide → uncheck `System apps`**, then check **`VR Metacam Quest` (`com.oculus.metacam`)**.
@@ -29,7 +32,7 @@ A lightweight **Vector / LSPosed** module for rooted Meta Quest 3 headsets that 
    - `album.read`
    - `album.create`
    - `albumAsset.create`
-6. Open **Quest Immich** on your headset, enter your **External URL**, optional **Local LAN IP**, **API Key**, and **Album Name**, then tap **Save Settings** → **Test Connection**.
+6. Open **Quest Immich** on your headset, enter your **External URL** (`https://...`), optional **Local LAN IP**, **API Key**, and **Album Name**, then tap **Save Settings** → **Test Connection**.
 
 ## Building from Source
 Requires JDK 11+ and the Android SDK (`ANDROID_HOME` set, or located at `~/Android/Sdk`):
